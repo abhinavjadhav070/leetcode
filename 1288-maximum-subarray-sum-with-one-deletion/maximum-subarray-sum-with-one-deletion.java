@@ -1,23 +1,17 @@
 class Solution {
     public int maximumSum(int[] arr) {
-        int bestending = arr[0];
-        int bestwithdeletion = 0; 
-        int ans = arr[0];
+        int noDelete = arr[0];
+        int oneDelete = 0; 
+        int maxOverall = arr[0];
 
         for (int i = 1; i < arr.length; i++) {
-       
-            int v1 = bestending;
-            int v2 = bestwithdeletion + arr[i];
-            bestwithdeletion = Math.max(v1, v2);
-
+            oneDelete = Math.max(oneDelete + arr[i], noDelete);
             
-            int v3 = arr[i];
-            int v4 = arr[i] + bestending;
-            bestending = Math.max(v3, v4);
+            noDelete = Math.max(noDelete + arr[i], arr[i]);
 
-            ans = Math.max(ans, Math.max(bestending, bestwithdeletion));
+            maxOverall = Math.max(maxOverall, Math.max(noDelete, oneDelete));
         }
 
-        return ans;
+        return maxOverall;
     }
 }
